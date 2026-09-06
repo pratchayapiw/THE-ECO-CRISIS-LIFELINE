@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>THE ECO-CRISIS LIFELINE</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --safe: #319447;
+      --warning: #f4b400;
+      --critical: #e84b2c;
+      --crisis: #292d38;
+      --ocean: #087ea4;
+      --light: #f5fbff;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, Arial, sans-serif;
+      color: #183348;
+      background:
+        radial-gradient(circle at top, #79dcff 0, #0f8bb3 42%, #07506e 100%);
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .app {
+      width: min(1100px, 94%);
+      margin: 24px auto;
+    }
+
+    .hero {
+      padding: 24px;
+      text-align: center;
+      color: white;
+      background: rgba(0, 46, 70, 0.88);
+      border: 4px solid white;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 54px);
+      line-height: 1;
+      color: #a9ffb7;
+      text-shadow: 3px 3px #064223;
+    }
+
+    .hero h1 span {
+      color: white;
+    }
+
+    .hero p {
+      margin: 12px 0 0;
+      font-size: 18px;
+    }
+
+    .game-board {
+      margin-top: 18px;
+      padding: 16px;
+      background: white;
+      border: 5px solid #17364a;
+      border-radius: 25px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .24);
+    }
+
+    .zone-labels {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      overflow: hidden;
+      border-radius: 16px 16px 0 0;
+    }
+
+    .zone {
+      min-height: 86px;
+      padding: 12px 6px;
+      text-align: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    .zone strong {
+      display: block;
+      font-size: clamp(14px, 2vw, 21px);
+    }
+
+    .zone small {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+    }
+
+    .safe {
+      background: var(--safe);
+    }
+
+    .warning {
+      color: #332500;
+      background: var(--warning);
+    }
+
+    .critical {
+      background: var(--critical);
+    }
+
+    .crisis {
+      background: var(--crisis);
+    }
+
+    .track-wrap {
+      position: relative;
+      height: 110px;
+      padding: 28px 20px 0;
+      overflow: hidden;
+      background: linear-gradient(to right, #d8f4be, #ffe06c, #ff8060, #454957);
+      border-radius: 0 0 16px 16px;
+    }
+
+    .track {
+      height: 24px;
+      background: white;
+      border: 4px solid #6b4b2f;
+      border-radius: 30px;
+      box-shadow: inset 0 2px 7px rgba(0, 0, 0, .3);
+    }
+
+    .pointer {
+      position: absolute;
+      left: 10%;
+      top: 43px;
+      z-index: 2;
+      font-size: 52px;
+      line-height: 1;
+      transform: translate(-50%, -50%);
+      transition: left 1s cubic-bezier(.2, .8, .2, 1);
+      filter: drop-shadow(2px 4px 2px rgba(0, 0, 0, .35));
+    }
+
+    .pointer::after {
+      content: "▼";
+      position: absolute;
+      top: 43px;
+      left: 18px;
+      color: #17364a;
+      font-size: 20px;
+    }
+
+    .panel {
+      margin-top: 18px;
+      padding: 22px;
+      background: rgba(255, 255, 255, .97);
+      border-radius: 22px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .2);
+    }
+
+    .status-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .level-badge,
+    .score-badge,
+    .attempt-badge {
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+    }
+
+    .level-badge {
+      color: white;
+      background: #075e80;
+    }
+
+    .score-badge {
+      color: #174f24;
+      background: #d6ffdd;
+    }
+
+    .attempt-badge {
+      color: #613d00;
+      background: #fff0b7;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: bold;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      color: #17364a;
+      background: white;
+      border: 2px solid #9dc9d8;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #087ea4;
+      box-shadow: 0 0 0 3px rgba(8, 126, 164, .15);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .sentence-box {
+      grid-column: 1 / -1;
+    }
+
+    .example {
+      margin: 8px 0 0;
+      color: #537083;
+      font-size: 13px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 17px;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border: 0;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform .15s, opacity .15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:disabled {
+      cursor: not-allowed;
+      opacity: .5;
+      transform: none;
+    }
+
+    .btn-primary {
+      color: white;
+      background: #087ea4;
+    }
+
+    .btn-secondary {
+      color: #17364a;
+      background: #dcebf1;
+    }
+
+    .result {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-left: 8px solid #087ea4;
+      border-radius: 14px;
+      background: #edf9fd;
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result.safe-result {
+      border-color: var(--safe);
+      background: #e9faec;
+    }
+
+    .result.warning-result {
+      border-color: var(--warning);
+      background: #fff8d8;
+    }
+
+    .result.critical-result {
+      border-color: var(--critical);
+      background: #fff0eb;
+    }
+
+    .result.crisis-result {
+      color: #f9f9f9;
+      border-color: #111;
+      background: #333844;
+    }
+
+    .result h2 {
+      margin: 0 0 9px;
+    }
+
+    .hint-list,
+    .error-list {
+      margin: 10px 0 0;
+      padding-left: 24px;
+    }
+
+    .hint-list li,
+    .error-list li {
+      margin: 7px 0;
+    }
+
+    .reveal {
+      display: none;
+      margin-top: 16px;
+      padding: 18px;
+      border: 3px dashed #d6492f;
+      border-radius: 14px;
+      background: #fff7f3;
+    }
+
+    .reveal.show {
+      display: block;
+    }
+
+    .answer {
+      padding: 13px;
+      color: #155027;
+      background: #dcf9e2;
+      border-radius: 10px;
+      font-family: Arial, sans-serif;
+      font-size: 17px;
+      font-weight: bold;
+    }
+
+    .speech-panel {
+      margin-top: 18px;
+      padding: 18px;
+      background: #f0fbff;
+      border: 3px solid #9dd7ec;
+      border-radius: 16px;
+    }
+
+    .speech-panel h2 {
+      margin: 0 0 12px;
+      color: #075e80;
+    }
+
+    .speech-controls {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .speech-hint {
+      margin: 14px 0 8px;
+      color: #537083;
+      font-size: 14px;
+    }
+
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 46px;
+      padding: 10px;
+      background: white;
+      border-radius: 12px;
+    }
+
+    .chip-empty {
+      color: #90a9b6;
+      font-size: 14px;
+    }
+
+    .word-chip {
+      padding: 8px 14px;
+      color: #17364a;
+      background: #dcebf1;
+      border: 2px solid transparent;
+      border-radius: 20px;
+      font-family: Arial, sans-serif;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform .15s, background .15s;
+    }
+
+    .word-chip:hover {
+      background: #b7dfee;
+      transform: translateY(-2px);
+    }
+
+    .word-chip.speaking {
+      color: white;
+      background: var(--ocean);
+      border-color: #06485e;
+    }
+
+    .word-chip.misspelled {
+      color: #8c2513;
+      background: #ffe0d8;
+      border-color: var(--critical);
+    }
+
+    .speech-status {
+      min-height: 24px;
+      margin-top: 12px;
+      color: #075e80;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .speech-unavailable {
+      color: #8c2513;
+    }
+
+    .rules {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .rule {
+      padding: 16px;
+      background: rgba(255, 255, 255, .95);
+      border-radius: 16px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, .16);
+    }
+
+    .rule h3 {
+      margin: 0 0 8px;
+    }
+
+    .rule p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .notice {
+      margin-top: 15px;
+      padding: 12px;
+      color: #294c5d;
+      background: #e6f5fb;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .history {
+      margin-top: 18px;
+    }
+
+    .history table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .history th,
+    .history td {
+      padding: 10px;
+      border-bottom: 1px solid #cadce4;
+      text-align: left;
+    }
+
+    .history th {
+      color: white;
+      background: #075e80;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 700px) {
+      .status-row,
+      .form-grid,
+      .rules,
+      .speech-controls {
+        grid-template-columns: 1fr;
+      }
+
+      .zone small {
+        display: none;
+      }
+
+      .zone {
+        min-height: 58px;
+      }
+
+      .pointer {
+        font-size: 42px;
+      }
+
+      .history {
+        overflow-x: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <header class="hero">
+      <h1>THE ECO-CRISIS <span>LIFELINE</span></h1>
+      <p>เครื่องมือตรวจ Conditional Sentence พร้อมระบบอ่านออกเสียง</p>
+    </header>
+
+    <section class="game-board" aria-label="กระดานระดับความถูกต้อง">
+      <div class="zone-labels">
+        <div class="zone safe">
+          <strong>🛡️ SAFE</strong>
+          <small>ประโยคปลอดภัย</small>
+        </div>
+
+        <div class="zone warning">
+          <strong>⚠️ WARNING</strong>
+          <small>พบข้อควรระวัง</small>
+        </div>
+
+        <div class="zone critical">
+          <strong>🚨 CRITICAL</strong>
+          <small>โครงสร้างสำคัญผิด</small>
+        </div>
+
+        <div class="zone crisis">
+          <strong>☠️ CRISIS</strong>
+          <small>โครงสร้างไม่สมบูรณ์</small>
+        </div>
+      </div>
+
+      <div class="track-wrap">
+        <div id="turtlePointer" class="pointer" aria-label="ตัวชี้ตำแหน่ง">
+          🐢
+        </div>
+        <div class="track"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="status-row">
+        <div id="levelBadge" class="level-badge">
+          ระดับที่ 1: วิเคราะห์ด้วยตนเอง
+        </div>
+        <div id="scoreBadge" class="score-badge">
+          คะแนน: 0
+        </div>
+        <div id="attemptBadge" class="attempt-badge">
+          ครั้งที่: 0
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div>
+          <label for="studentName">ชื่อนักเรียน</label>
+          <input
+            id="studentName"
+            type="text"
+            placeholder="กรอกชื่อหรือเลขที่"
+            autocomplete="off"
+          >
+        </div>
+
+        <div>
+          <label for="sentenceType">ประเภทประโยค</label>
+          <select id="sentenceType">
+            <option value="1">Type 1 — If + Present, will + V.1</option>
+            <option value="2">Type 2 — If + Past, would + V.1</option>
+          </select>
+        </div>
+
+        <div class="sentence-box">
+          <label for="sentenceInput">ประโยคของนักเรียน</label>
+          <textarea
+            id="sentenceInput"
+            placeholder="เช่น If everyone uses renewable energy, we will reduce pollution."
+            spellcheck="true"
+            lang="en"
+            autocomplete="off"
+          ></textarea>
+
+          <p id="exampleText" class="example">
+            โครงสร้าง: If + Present Simple, subject + will + V.1
+          </p>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="checkButton" class="btn btn-primary">
+          🎲 ตรวจประโยคระดับที่ 1
+        </button>
+
+        <button id="resetButton" class="btn btn-secondary">
+          🔄 เริ่มประโยคใหม่
+        </button>
+      </div>
+
+      <div id="resultBox" class="result" aria-live="polite">
+        <h2 id="resultTitle"></h2>
+        <div id="resultMessage"></div>
+        <ul id="hintList" class="hint-list"></ul>
+      </div>
+
+      <div id="revealBox" class="reveal">
+        <h2>🔍 ห้องผ่าตัดประโยค</h2>
+
+        <p>
+          <strong>ประโยคที่ส่งตรวจ:</strong>
+          <span id="submittedSentence"></span>
+        </p>
+
+        <p><strong>จุดที่ควรแก้ไข:</strong></p>
+        <ul id="errorList" class="error-list"></ul>
+
+        <p><strong>ตัวอย่างประโยคที่ถูกต้อง:</strong></p>
+        <div id="modelAnswer" class="answer"></div>
+
+        <p>
+          ใช้คำอธิบายด้านบนปรับประโยคของตนเอง แล้วส่งตรวจในระดับที่ 3
+          จนกว่าเต่าจะกลับถึง SAFE ZONE
+        </p>
+      </div>
+
+      <section id="speechPanel" class="speech-panel">
+        <h2>🔊 ห้องฝึกออกเสียง</h2>
+
+        <div class="speech-controls">
+          <div>
+            <label for="voiceSelect">เสียงผู้อ่าน</label>
+            <select id="voiceSelect">
+              <option value="">กำลังโหลดเสียง...</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="rateRange">
+              ความเร็ว: <span id="rateValue">0.9</span>x
+            </label>
+            <input
+              id="rateRange"
+              type="range"
+              min="0.5"
+              max="1.2"
+              step="0.1"
+              value="0.9"
+            >
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="speakSentenceButton" class="btn btn-primary">
+            ▶️ อ่านทั้งประโยค
+          </button>
+
+          <button id="speakSlowButton" class="btn btn-secondary">
+            🐌 อ่านช้าทีละคำ
+          </button>
+
+          <button id="stopSpeechButton" class="btn btn-secondary">
+            ⏹️ หยุดอ่าน
+          </button>
+        </div>
+
+        <p class="speech-hint">
+          คลิกที่คำใดก็ได้ด้านล่างเพื่อฟังคำอ่านเฉพาะคำนั้น
+        </p>
+
+        <div id="wordChips" class="word-chips">
+          <span class="chip-empty">
+            พิมพ์ประโยคในช่องด้านบน แล้วคำศัพท์จะปรากฏที่นี่
+          </span>
+        </div>
+
+        <div id="speechStatus" class="speech-status" aria-live="polite"></div>
+      </section>
+
+      <div class="notice">
+        เครื่องมือนี้ตรวจด้วยกฎพื้นฐานและพจนานุกรมเฉพาะบทเรียน
+        เหมาะสำหรับฝึก Conditional Type 1–2
+        จึงอาจไม่ครอบคลุมประโยคซับซ้อนหรือคำศัพท์เฉพาะทุกกรณี
+      </div>
+    </section>
+
+    <section class="rules">
+      <article class="rule">
+        <h3>🎲 ระดับที่ 1</h3>
+        <p>
+          แสดงเฉพาะโซนและคำใบ้กว้างๆ ไม่ชี้คำผิดหรือเฉลยคำตอบ
+          นักเรียนต้องวิเคราะห์และแก้ไขเอง
+        </p>
+      </article>
+
+      <article class="rule">
+        <h3>🔍 ระดับที่ 2</h3>
+        <p>
+          ตรวจฉบับแก้ไข ถ้าแก้ถูกจะได้รับคะแนนเพิ่ม
+          ถ้ายังผิดระบบจะอธิบายจุดผิดและแสดงตัวอย่างคำตอบ
+        </p>
+      </article>
+
+      <article class="rule">
+        <h3>🛠️ ระดับที่ 3</h3>
+        <p>
+          นักเรียนปรับแก้จากคำอธิบายและตรวจซ้ำได้
+          จนกว่าประโยคจะถูกต้องและกลับสู่ SAFE ZONE
+        </p>
+      </article>
+    </section>
+
+    <section class="panel history">
+      <h2>📋 ประวัติการผ่านด่าน</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ชื่อ</th>
+            <th>ประเภท</th>
+            <th>จำนวนครั้ง</th>
+            <th>คะแนน</th>
+            <th>ผลลัพธ์</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody">
+          <tr id="emptyHistory">
+            <td colspan="5">ยังไม่มีประวัติการผ่านด่าน</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    /* ===== อ้างอิงองค์ประกอบหน้าเว็บ ===== */
+
+    const studentName = document.getElementById("studentName");
+    const sentenceType = document.getElementById("sentenceType");
+    const sentenceInput = document.getElementById("sentenceInput");
+    const exampleText = document.getElementById("exampleText");
+
+    const checkButton = document.getElementById("checkButton");
+    const resetButton = document.getElementById("resetButton");
+
+    const turtlePointer = document.getElementById("turtlePointer");
+    const levelBadge = document.getElementById("levelBadge");
+    const scoreBadge = document.getElementById("scoreBadge");
+    const attemptBadge = document.getElementById("attemptBadge");
+
+    const resultBox = document.getElementById("resultBox");
+    const resultTitle = document.getElementById("resultTitle");
+    const resultMessage = document.getElementById("resultMessage");
+    const hintList = document.getElementById("hintList");
+
+    const revealBox = document.getElementById("revealBox");
+    const submittedSentence = document.getElementById("submittedSentence");
+    const errorList = document.getElementById("errorList");
+    const modelAnswer = document.getElementById("modelAnswer");
+
+    const historyBody = document.getElementById("historyBody");
+
+    const voiceSelect = document.getElementById("voiceSelect");
+    const rateRange = document.getElementById("rateRange");
+    const rateValue = document.getElementById("rateValue");
+    const wordChips = document.getElementById("wordChips");
+    const speechStatus = document.getElementById("speechStatus");
+
+    const speakSentenceButton = document.getElementById("speakSentenceButton");
+    const speakSlowButton = document.getElementById("speakSlowButton");
+    const stopSpeechButton = document.getElementById("stopSpeechButton");
+
+    /* ===== สถานะเกม ===== */
+
+    let currentLevel = 1;
+    let score = 0;
+    let attempts = 0;
+    let completed = false;
+
+    const zoneData = {
+      safe: {
+        position: "12.5%",
+        title: "🛡️ SAFE ZONE",
+        className: "safe-result"
+      },
+      warning: {
+        position: "37.5%",
+        title: "⚠️ WARNING ZONE",
+        className: "warning-result"
+      },
+      critical: {
+        position: "62.5%",
+        title: "🚨 CRITICAL ZONE",
+        className: "critical-result"
+      },
+      crisis: {
+        position: "87.5%",
+        title: "☠️ CRISIS ZONE",
+        className: "crisis-result"
+      }
+    };
+
+    const irregularPast = {
+      go: "went",
+      come: "came",
+      take: "took",
+      make: "made",
+      keep: "kept",
+      give: "gave",
+      see: "saw",
+      buy: "bought",
+      bring: "brought",
+      build: "built",
+      choose: "chose",
+      find: "found",
+      get: "got",
+      have: "had",
+      leave: "left",
+      teach: "taught",
+      think: "thought",
+      write: "wrote",
+      eat: "ate",
+      drink: "drank",
+      grow: "grew",
+      throw: "threw"
+    };
+
+    const commonBaseVerbs = new Set([
+      "use", "reduce", "protect", "save", "plant", "recycle",
+      "reuse", "clean", "help", "keep", "stop", "carry",
+      "bring", "throw", "pollute", "destroy", "preserve",
+      "conserve", "separate", "collect", "turn", "walk",
+      "ride", "buy", "choose", "make", "build", "grow",
+      "leave", "need", "create", "prevent", "avoid",
+      "support", "produce", "waste", "damage", "harm"
+    ]);
+
+    /*
+      พจนานุกรมพื้นฐานสำหรับบทเรียน Conditional Sentence
+      และหัวข้อสิ่งแวดล้อม สามารถเพิ่มคำศัพท์ของบทเรียนได้
+    */
+    const englishDictionary = new Set(`
+    a an the this that these those
+    i you we they he she it
+    me him her us them
+    my your our their his its
+    everyone everybody someone somebody nobody people person
+    student students teacher teachers school schools
+    child children family families community communities
+    city cities country countries world planet earth
+
+    if when unless because so and or but
+    will would can could should may might must
+    am is are was were be been being
+    do does did have has had
+    not no yes
+
+    use uses used using
+    reduce reduces reduced reducing
+    protect protects protected protecting
+    save saves saved saving
+    plant plants planted planting
+    recycle recycles recycled recycling
+    reuse reuses reused reusing
+    clean cleans cleaned cleaning
+    help helps helped helping
+    keep keeps kept keeping
+    stop stops stopped stopping
+    carry carries carried carrying
+    bring brings brought bringing
+    throw throws threw thrown throwing
+    pollute pollutes polluted polluting
+    destroy destroys destroyed destroying
+    preserve preserves preserved preserving
+    conserve conserves conserved conserving
+    separate separates separated separating
+    collect collects collected collecting
+    turn turns turned turning
+    walk walks walked walking
+    ride rides rode ridden riding
+    buy buys bought buying
+    choose chooses chose chosen choosing
+    make makes made making
+    build builds built building
+    grow grows grew grown growing
+    leave leaves left leaving
+    need needs needed needing
+    create creates created creating
+    prevent prevents prevented preventing
+    avoid avoids avoided avoiding
+    support supports supported supporting
+    produce produces produced producing
+    waste wastes wasted wasting
+    damage damages damaged damaging
+    harm harms harmed harming
+    get gets got getting
+    go goes went going
+    come comes came coming
+    take takes took taken taking
+    give gives gave given giving
+    see sees saw seen seeing
+    find finds found finding
+    think thinks thought thinking
+    write writes wrote written writing
+    eat eats ate eaten eating
+    drink drinks drank drunk drinking
+
+    environment environmental environmentally
+    nature natural naturally
+    ocean oceans sea seas river rivers
+    forest forests tree trees
+    animal animals wildlife ecosystem ecosystems
+    energy renewable solar wind electricity electric
+    water air soil land
+    pollution polluted pollutant pollutants
+    plastic plastics bottle bottles bag bags
+    paper papers glass metal metals
+    trash rubbish garbage litter
+    carbon emission emissions dioxide
+    climate weather temperature
+    green greener greenest
+    global warming
+    resource resources
+    fuel fuels fossil
+    coal oil gas
+    transport transportation
+    car cars bicycle bicycles bike bikes
+    bus buses train trains
+    factory factories
+    home homes house houses
+    food foods
+    space spaces
+    problem problems solution solutions
+    future life lives
+    safe safer safety
+    healthy healthier health
+    good better best
+    bad worse worst
+    more less many much
+    every each all some any
+    today tomorrow now
+    reusable recyclable biodegradable
+    `.trim().toLowerCase().split(/\s+/));
+
+    const acceptedContractions = new Set([
+      "won't",
+      "wouldn't",
+      "can't",
+      "couldn't",
+      "shouldn't",
+      "isn't",
+      "aren't",
+      "wasn't",
+      "weren't",
+      "don't",
+      "doesn't",
+      "didn't",
+      "it's",
+      "that's",
+      "there's"
+    ]);
+
+    const errorMessages = {
+      X1: "โครงสร้างประโยคหรือเครื่องหมาย comma ยังไม่สมบูรณ์: ถ้า If-clause อยู่หน้า ควรมี comma คั่นก่อนประโยคผลลัพธ์",
+      C1: "ไม่ควรใช้ will หรือ would ภายใน If-clause ของ Type 1 และ Type 2",
+      C2: "Type 2 ต้องใช้กริยาช่อง 2 ใน If-clause และควรใช้ were เมื่อต้องการสมมติด้วย verb to be",
+      C3: "Modal verb อยู่ผิดส่วนหรือไม่ตรงกับชนิดประโยค: Type 1 ใช้ will ส่วน Type 2 ใช้ would ในประโยคผลลัพธ์",
+      W1: "Type 1: เมื่อประธานเป็นเอกพจน์ เช่น everyone, he, she หรือ it กริยา Present Simple ต้องเติม s/es",
+      W2: "กริยาหลัง will หรือ would ต้องเป็นกริยารูปพื้นฐาน V.1 ไม่เติม s, es, ed หรือ ing",
+      W3: "รูปกริยาใน If-clause ยังไม่ตรงกับ tense ที่กำหนด",
+      M1: "ไม่พบ modal verb ที่จำเป็นในประโยคผลลัพธ์",
+      S1: "ประโยคควรมี If-clause และประโยคผลลัพธ์ครบทั้งสองส่วน",
+      SP1: "พบคำที่อาจสะกดไม่ถูกต้อง โปรดตรวจสอบตัวอักษรและลองสะกดคำใหม่",
+      CAP1: "ตัวอักษรแรกของประโยคภาษาอังกฤษต้องเป็น Capital Letter",
+      CAP2: "คำสรรพนาม I ต้องใช้ตัวพิมพ์ใหญ่เสมอ"
+    };
+
+    /* ===== ผูกเหตุการณ์หลัก ===== */
+
+    sentenceType.addEventListener("change", updateExample);
+    checkButton.addEventListener("click", checkCurrentSentence);
+    resetButton.addEventListener("click", resetGame);
+
+    sentenceInput.addEventListener("keydown", function (event) {
+      if (event.ctrlKey && event.key === "Enter") {
+        checkCurrentSentence();
+      }
+    });
+
+    function updateExample() {
+      if (sentenceType.value === "1") {
+        exampleText.textContent =
+          "โครงสร้าง: If + Present Simple, subject + will + V.1";
+      } else {
+        exampleText.textContent =
+          "โครงสร้าง: If + Past Simple, subject + would + V.1";
+      }
+    }
+
+    /* ===== เครื่องมือจัดการข้อความ ===== */
+
+    function cleanText(text) {
+      return text
+        .trim()
+        .replace(/[“”]/g, "\"")
+        .replace(/[’]/g, "'")
+        .replace(/\s+/g, " ");
+    }
+
+    function stripPunctuation(text) {
+      return text
+        .replace(/[.!?;:"]/g, "")
+        .trim();
+    }
+
+    /* ===== ระบบตรวจการสะกดคำ ===== */
+
+    function normalizeEnglishWord(word) {
+      return word
+        .toLowerCase()
+        .replace(/[’]/g, "'")
+        .replace(/^[^a-z']+|[^a-z']+$/g, "");
+    }
+
+    function isKnownEnglishWord(word) {
+      const cleanWord = normalizeEnglishWord(word);
+
+      if (!cleanWord) {
+        return true;
+      }
+
+      if (
+        englishDictionary.has(cleanWord) ||
+        acceptedContractions.has(cleanWord)
+      ) {
+        return true;
+      }
+
+      // รูปพหูพจน์และกริยาที่เติม s
+      if (
+        cleanWord.endsWith("s") &&
+        englishDictionary.has(cleanWord.slice(0, -1))
+      ) {
+        return true;
+      }
+
+      // เช่น uses -> use, reduces -> reduce
+      if (
+        cleanWord.endsWith("es") &&
+        (
+          englishDictionary.has(cleanWord.slice(0, -1)) ||
+          englishDictionary.has(cleanWord.slice(0, -2))
+        )
+      ) {
+        return true;
+      }
+
+      // เช่น carries -> carry, cities -> city
+      if (
+        cleanWord.endsWith("ies") &&
+        englishDictionary.has(cleanWord.slice(0, -3) + "y")
+      ) {
+        return true;
+      }
+
+      // เช่น planted -> plant
+      if (
+        cleanWord.endsWith("ed") &&
+        (
+          englishDictionary.has(cleanWord.slice(0, -2)) ||
+          englishDictionary.has(cleanWord.slice(0, -1))
+        )
+      ) {
+        return true;
+      }
+
+      // เช่น carried -> carry
+      if (
+        cleanWord.endsWith("ied") &&
+        englishDictionary.has(cleanWord.slice(0, -3) + "y")
+      ) {
+        return true;
+      }
+
+      // เช่น using -> use, planting -> plant
+      if (
+        cleanWord.endsWith("ing") &&
+        (
+          englishDictionary.has(cleanWord.slice(0, -3)) ||
+          englishDictionary.has(cleanWord.slice(0, -3) + "e")
+        )
+      ) {
+        return true;
+      }
+
+      // เช่น stopping -> stop
+      if (cleanWord.endsWith("ing")) {
+        const possibleDouble = cleanWord.slice(0, -3);
+
+        if (
+          possibleDouble.length >= 2 &&
+          possibleDouble.at(-1) === possibleDouble.at(-2) &&
+          englishDictionary.has(possibleDouble.slice(0, -1))
+        ) {
+          return true;
+        }
+      }
+
+      // คำแสดงความเป็นเจ้าของ เช่น student's
+      if (
+        cleanWord.endsWith("'s") &&
+        englishDictionary.has(cleanWord.slice(0, -2))
+      ) {
+        return true;
+      }
+
+      return false;
+    }
+
+    function findMisspelledWords(sentence) {
+      const words = sentence.match(/[A-Za-z]+(?:['’][A-Za-z]+)?/g) || [];
+      const misspelled = [];
+
+      words.forEach(word => {
+        const normalized = normalizeEnglishWord(word);
+
+        if (
+          normalized &&
+          !isKnownEnglishWord(normalized) &&
+          !misspelled.includes(normalized)
+        ) {
+          misspelled.push(normalized);
+        }
+      });
+
+      return misspelled;
+    }
+
+    function levenshteinDistance(firstWord, secondWord) {
+      const a = firstWord.toLowerCase();
+      const b = secondWord.toLowerCase();
+      const matrix = [];
+
+      for (let row = 0; row <= b.length; row++) {
+        matrix[row] = [row];
+      }
+
+      for (let column = 0; column <= a.length; column++) {
+        matrix[0][column] = column;
+      }
+
+      for (let row = 1; row <= b.length; row++) {
+        for (let column = 1; column <= a.length; column++) {
+          const substitutionCost =
+            b[row - 1] === a[column - 1] ? 0 : 1;
+
+          matrix[row][column] = Math.min(
+            matrix[row - 1][column] + 1,
+            matrix[row][column - 1] + 1,
+            matrix[row - 1][column - 1] + substitutionCost
+          );
+        }
+      }
+
+      return matrix[b.length][a.length];
+    }
+
+    function suggestSpelling(word) {
+      let bestWord = "";
+      let bestDistance = Infinity;
+
+      englishDictionary.forEach(dictionaryWord => {
+        if (Math.abs(dictionaryWord.length - word.length) > 2) {
+          return;
+        }
+
+        const distance = levenshteinDistance(word, dictionaryWord);
+
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          bestWord = dictionaryWord;
+        }
+      });
+
+      return bestDistance <= 2 ? bestWord : "";
+    }
+
+    function createSpellingMessage(words) {
+      const details = words.map(word => {
+        const suggestion = suggestSpelling(word);
+
+        return suggestion
+          ? `"${word}" อาจแก้เป็น "${suggestion}"`
+          : `"${word}" ไม่อยู่ในพจนานุกรมของบทเรียน`;
+      });
+
+      return "ตรวจพบคำที่อาจสะกดผิด: " + details.join(", ");
+    }
+
+    /* ===== ระบบตรวจ Capital Letter ===== */
+
+    function checkCapitalLetters(sentence) {
+      const problems = [];
+      const firstLetter = sentence.match(/[A-Za-z]/);
+
+      if (
+        firstLetter &&
+        firstLetter[0] !== firstLetter[0].toUpperCase()
+      ) {
+        problems.push({
+          code: "CAP1",
+          message:
+            `ประโยคต้องเริ่มด้วย Capital Letter: ` +
+            `"${firstLetter[0]}" ควรเป็น "${firstLetter[0].toUpperCase()}"`
+        });
+      }
+
+      if (/\bi\b/.test(sentence)) {
+        problems.push({
+          code: "CAP2",
+          message: 'คำสรรพนาม "i" ต้องเขียนเป็นตัวพิมพ์ใหญ่ "I" เสมอ'
+        });
+      }
+
+      return problems;
+    }
+
+    /* ===== ระบบวิเคราะห์โครงสร้างประโยค ===== */
+
+    function parseSentence(sentence) {
+      const clean = cleanText(sentence);
+      const lower = clean.toLowerCase();
+      const result = {
+        original: clean,
+        ifClause: "",
+        mainClause: "",
+        ifFirst: false,
+        commaProblem: false,
+        structureProblem: false
+      };
+
+      if (/^if\b/i.test(clean)) {
+        result.ifFirst = true;
+
+        const commaIndex = clean.indexOf(",");
+
+        if (commaIndex >= 0) {
+          result.ifClause = clean.slice(0, commaIndex).trim();
+          result.mainClause = clean.slice(commaIndex + 1).trim();
+        } else {
+          result.commaProblem = true;
+
+          const body = clean.replace(/^if\s+/i, "");
+          const mainPattern =
+            /\s+(?=(?:i|you|we|they|he|she|it|everyone|everybody|people|the\s+\w+|my\s+\w+)\s+(?:will|would|won't|wouldn't)\b)/i;
+
+          const split = body.search(mainPattern);
+
+          if (split >= 0) {
+            result.ifClause = "If " + body.slice(0, split).trim();
+            result.mainClause = body.slice(split).trim();
+          } else {
+            result.ifClause = clean;
+            result.mainClause = "";
+            result.structureProblem = true;
+          }
+        }
+      } else if (/,\s*if\b/i.test(lower)) {
+        const parts = clean.split(/,\s*(?=if\b)/i);
+
+        result.mainClause = parts[0].trim();
+        result.ifClause = parts.slice(1).join(", ").trim();
+        result.commaProblem = true;
+      } else {
+        const ifIndex = lower.indexOf(" if ");
+
+        if (ifIndex >= 0) {
+          result.mainClause = clean.slice(0, ifIndex).trim();
+          result.ifClause = clean.slice(ifIndex + 1).trim();
+        } else {
+          result.structureProblem = true;
+        }
+      }
+
+      return result;
+    }
+
+    function addError(errors, code, severity, customMessage = "") {
+      if (!errors.some(error => error.code === code)) {
+        errors.push({
+          code,
+          severity,
+          message: customMessage || errorMessages[code]
+        });
+      }
+    }
+
+    function clauseWords(clause) {
+      return stripPunctuation(
+        clause.replace(/^if\s+/i, "")
+      ).toLowerCase().split(/\s+/).filter(Boolean);
+    }
+
+    function findSubjectAndVerb(clause) {
+      const words = clauseWords(clause);
+
+      if (words.length < 2) {
+        return {
+          subject: "",
+          verb: "",
+          verbIndex: -1
+        };
+      }
+
+      let verbIndex = 1;
+
+      if (
+        ["the", "a", "an", "my", "our", "your", "his", "her", "their"]
+          .includes(words[0])
+      ) {
+        verbIndex = 2;
+      }
+
+      return {
+        subject: words.slice(0, verbIndex).join(" "),
+        verb: words[verbIndex] || "",
+        verbIndex
+      };
+    }
+
+    function isThirdPersonSingular(subject) {
+      const singularSubjects = [
+        "he", "she", "it", "everyone", "everybody",
+        "someone", "somebody", "nobody", "each",
+        "the turtle", "the ocean", "the school",
+        "my school", "our school"
+      ];
+
+      return singularSubjects.includes(subject);
+    }
+
+    function looksInflectedAfterModal(word) {
+      const lower = word.toLowerCase().replace(/[^a-z']/g, "");
+
+      if (!lower) {
+        return false;
+      }
+
+      if (["be", "have", "do"].includes(lower)) {
+        return false;
+      }
+
+      if (Object.values(irregularPast).includes(lower)) {
+        return true;
+      }
+
+      return (
+        lower.endsWith("ing") ||
+        lower.endsWith("ed") ||
+        lower.endsWith("es") ||
+        (
+          lower.endsWith("s") &&
+          !["is", "was"].includes(lower)
+        )
+      );
+    }
+
+    function analyzeSentence(sentence, type) {
+      const parsed = parseSentence(sentence);
+      const errors = [];
+
+      // ตรวจ Capital Letter
+      const capitalProblems = checkCapitalLetters(sentence);
+
+      capitalProblems.forEach(problem => {
+        addError(
+          errors,
+          problem.code,
+          2,
+          problem.message
+        );
+      });
+
+      // ตรวจการสะกดคำ
+      const misspelledWords = findMisspelledWords(sentence);
+
+      if (misspelledWords.length > 0) {
+        addError(
+          errors,
+          "SP1",
+          2,
+          createSpellingMessage(misspelledWords)
+        );
+      }
+
+      if (parsed.structureProblem) {
+        addError(errors, "S1", 4);
+      }
+
+      if (parsed.commaProblem) {
+        addError(errors, "X1", 4);
+      }
+
+      const ifLower = parsed.ifClause.toLowerCase();
+      const mainLower = parsed.mainClause.toLowerCase();
+
+      if (/\b(?:will|would|won't|wouldn't)\b/i.test(ifLower)) {
+        addError(errors, "C1", 3);
+      }
+
+      if (parsed.mainClause) {
+        const wrongModal = type === "1" ? "would" : "will";
+
+        if (
+          new RegExp("\\b" + wrongModal + "\\b", "i").test(mainLower) ||
+          (
+            type === "1" &&
+            /\bwouldn't\b/i.test(mainLower)
+          ) ||
+          (
+            type === "2" &&
+            /\bwon't\b/i.test(mainLower)
+          )
+        ) {
+          addError(errors, "C3", 3);
+        }
+
+        const hasRequiredModal =
+          type === "1"
+            ? /\b(?:will|won't)\b/i.test(mainLower)
+            : /\b(?:would|wouldn't)\b/i.test(mainLower);
+
+        if (!hasRequiredModal) {
+          addError(errors, "M1", 3);
+        }
+
+        const modalMatch = mainLower.match(
+          /\b(?:will|would|won't|wouldn't)\s+([a-z']+)/i
+        );
+
+        if (modalMatch && looksInflectedAfterModal(modalMatch[1])) {
+          addError(errors, "W2", 2);
+        }
+      }
+
+      if (parsed.ifClause) {
+        const grammar = findSubjectAndVerb(parsed.ifClause);
+        const verb = grammar.verb;
+        const subject = grammar.subject;
+
+        if (type === "1" && verb) {
+          if (isThirdPersonSingular(subject)) {
+            if (
+              commonBaseVerbs.has(verb) ||
+              Object.prototype.hasOwnProperty.call(irregularPast, verb)
+            ) {
+              addError(errors, "W1", 2);
+            }
+          }
+
+          if (
+            verb.endsWith("ed") ||
+            Object.values(irregularPast).includes(verb)
+          ) {
+            addError(errors, "W3", 2);
+          }
+        }
+
+        if (type === "2" && verb) {
+          if (["am", "is", "are", "was"].includes(verb)) {
+            addError(errors, "C2", 3);
+          } else if (
+            commonBaseVerbs.has(verb) ||
+            verb.endsWith("s") ||
+            verb.endsWith("es")
+          ) {
+            addError(errors, "C2", 3);
+          }
+        }
+      }
+
+      let zone = "safe";
+      let highestSeverity = 0;
+
+      errors.forEach(error => {
+        highestSeverity = Math.max(highestSeverity, error.severity);
+      });
+
+      if (highestSeverity >= 4) {
+        zone = "crisis";
+      } else if (highestSeverity === 3) {
+        zone = "critical";
+      } else if (highestSeverity === 2) {
+        zone = "warning";
+      }
+
+      return {
+        parsed,
+        errors,
+        zone
+      };
+    }
+
+    function getGeneralHints(zone, type) {
+      if (zone === "warning") {
+        return type === "1"
+          ? [
+              "ตรวจความสัมพันธ์ระหว่างประธานกับกริยาใน If-clause",
+              "ตรวจรูปกริยาที่อยู่หลัง will",
+              "ตรวจการสะกดคำภาษาอังกฤษ",
+              "ตรวจ Capital Letter ตอนเริ่มประโยคและคำสรรพนาม I"
+            ]
+          : [
+              "ตรวจรูปกริยาที่อยู่หลัง would",
+              "ตรวจการสะกดกริยาช่อง 2",
+              "ตรวจการสะกดคำภาษาอังกฤษ",
+              "ตรวจ Capital Letter ตอนเริ่มประโยคและคำสรรพนาม I"
+            ];
+      }
+
+      if (zone === "critical") {
+        return [
+          "ตรวจว่า will หรือ would อยู่ในส่วนใดของประโยค",
+          "ตรวจ tense ของกริยาใน If-clause",
+          "เปรียบเทียบประโยคกับโครงสร้าง Type ที่เลือก"
+        ];
+      }
+
+      if (zone === "crisis") {
+        return [
+          "ตรวจว่ามี If-clause และประโยคผลลัพธ์ครบหรือไม่",
+          "ตรวจตำแหน่ง comma และลำดับเหตุ–ผล",
+          "ลองแบ่งประโยคออกเป็นสองส่วนก่อนตรวจอีกครั้ง"
+        ];
+      }
+
+      return [
+        "โครงสร้าง การสะกดคำ และตัวพิมพ์ใหญ่ผ่านกฎพื้นฐานของระบบ",
+        "ลองกดฟังเสียงอ่านเพื่อตรวจความลื่นไหลของประโยค"
+      ];
+    }
+
+    function getModelAnswer(type) {
+      if (type === "1") {
+        return "If everyone uses renewable energy, we will reduce pollution.";
+      }
+
+      return "If everyone used renewable energy, we would reduce pollution.";
+    }
+
+    function moveTurtle(zone) {
+      turtlePointer.style.left = zoneData[zone].position;
+    }
+
+    function showZoneResult(analysis, hideExactErrors) {
+      const zone = analysis.zone;
+      const data = zoneData[zone];
+
+      resultBox.className = "result show " + data.className;
+      resultTitle.textContent = data.title;
+      hintList.innerHTML = "";
+
+      if (zone === "safe") {
+        resultMessage.textContent =
+          "ยอดเยี่ยม! ไม่พบข้อผิดพลาดตามกฎพื้นฐานของระบบ";
+      } else if (hideExactErrors) {
+        resultMessage.textContent =
+          "ระบบจะยังไม่เฉลยจุดผิด โปรดใช้ตำแหน่งของเต่าและคำใบ้เพื่อวิเคราะห์ประโยค";
+      } else {
+        resultMessage.textContent =
+          "ประโยคยังไม่สมบูรณ์ โปรดใช้คำอธิบายด้านล่างแก้ไขอีกครั้ง";
+      }
+
+      const hints = hideExactErrors
+        ? getGeneralHints(zone, sentenceType.value)
+        : analysis.errors.map(error => error.message);
+
+      hints.forEach(hint => {
+        const li = document.createElement("li");
+        li.textContent = hint;
+        hintList.appendChild(li);
+      });
+
+      moveTurtle(zone);
+    }
+
+    function showReveal(sentence, analysis) {
+      revealBox.classList.add("show");
+      submittedSentence.textContent = sentence;
+      errorList.innerHTML = "";
+
+      analysis.errors.forEach(error => {
+        const li = document.createElement("li");
+        const strong = document.createElement("strong");
+
+        strong.textContent = error.code + ": ";
+        li.appendChild(strong);
+        li.appendChild(document.createTextNode(error.message));
+        errorList.appendChild(li);
+      });
+
+      modelAnswer.textContent = getModelAnswer(sentenceType.value);
+
+      // ปุ่มฟังตัวอย่างคำตอบที่ถูกต้อง
+      const oldButton = document.getElementById("listenModelButton");
+
+      if (oldButton) {
+        oldButton.remove();
+      }
+
+      const listenButton = document.createElement("button");
+
+      listenButton.id = "listenModelButton";
+      listenButton.type = "button";
+      listenButton.className = "btn btn-primary";
+      listenButton.style.marginTop = "12px";
+      listenButton.textContent = "🔊 ฟังตัวอย่างคำตอบ";
+
+      listenButton.addEventListener("click", function () {
+        stopSpeaking();
+
+        speak(getModelAnswer(sentenceType.value), {
+          onStart: () => setStatus("กำลังอ่านตัวอย่างคำตอบ..."),
+          onEnd: () => setStatus("อ่านตัวอย่างคำตอบเสร็จแล้ว")
+        });
+      });
+
+      modelAnswer.after(listenButton);
+    }
+
+    function updateStatus() {
+      scoreBadge.textContent = "คะแนน: " + score;
+      attemptBadge.textContent = "ครั้งที่: " + attempts;
+
+      if (currentLevel === 1) {
+        levelBadge.textContent = "ระดับที่ 1: วิเคราะห์ด้วยตนเอง";
+        checkButton.textContent = "🎲 ตรวจประโยคระดับที่ 1";
+      } else if (currentLevel === 2) {
+        levelBadge.textContent = "ระดับที่ 2: ตรวจฉบับแก้ไข";
+        checkButton.textContent = "🔍 ตรวจคำตอบระดับที่ 2";
+      } else {
+        levelBadge.textContent = "ระดับที่ 3: ซ่อมจนสมบูรณ์";
+        checkButton.textContent = "🛠️ ตรวจประโยคอีกครั้ง";
+      }
+    }
+
+    function validateInput() {
+      if (!cleanText(sentenceInput.value)) {
+        alert("กรุณากรอกประโยคภาษาอังกฤษก่อนตรวจ");
+        sentenceInput.focus();
+        return false;
+      }
+
+      if (cleanText(sentenceInput.value).split(/\s+/).length < 4) {
+        alert("ประโยคสั้นเกินไป กรุณากรอกทั้งเหตุการณ์และผลลัพธ์");
+        sentenceInput.focus();
+        return false;
+      }
+
+      return true;
+    }
+
+    function checkCurrentSentence() {
+      if (completed || !validateInput()) {
+        return;
+      }
+
+      const sentence = cleanText(sentenceInput.value);
+      const type = sentenceType.value;
+      const analysis = analyzeSentence(sentence, type);
+
+      attempts += 1;
+
+      if (currentLevel === 1) {
+        showZoneResult(analysis, true);
+
+        if (analysis.zone === "safe") {
+          score += 5;
+          completeMission("ผ่านตั้งแต่ระดับที่ 1 — รับ 5 คะแนน");
+        } else {
+          currentLevel = 2;
+          resultMessage.textContent +=
+            " แก้ไขประโยคในช่องเดิม แล้วส่งตรวจระดับที่ 2";
+        }
+      } else if (currentLevel === 2) {
+        if (analysis.zone === "safe") {
+          score += 3;
+          showZoneResult(analysis, false);
+          completeMission("แก้ไขสำเร็จในระดับที่ 2 — รับ 3 คะแนน");
+        } else {
+          score -= 1;
+          showZoneResult(analysis, false);
+          showReveal(sentence, analysis);
+          currentLevel = 3;
+        }
+      } else {
+        showZoneResult(analysis, false);
+        showReveal(sentence, analysis);
+
+        if (analysis.zone === "safe") {
+          revealBox.classList.remove("show");
+          completeMission("ผ่านระดับที่ 3 — ประโยคถูกต้องสมบูรณ์");
+        } else {
+          resultMessage.textContent =
+            "ยังพบจุดที่ต้องแก้ไข โปรดอ่านคำอธิบายและส่งตรวจซ้ำจนกว่าจะถึง SAFE ZONE";
+        }
+      }
+
+      renderWordChips();
+      updateStatus();
+    }
+
+    function completeMission(message) {
+      completed = true;
+      currentLevel = Math.min(currentLevel, 3);
+
+      resultMessage.textContent = message;
+      checkButton.disabled = true;
+      sentenceInput.disabled = true;
+      sentenceType.disabled = true;
+
+      saveHistory();
+    }
+
+    function saveHistory() {
+      const emptyRow = document.getElementById("emptyHistory");
+
+      if (emptyRow) {
+        emptyRow.remove();
+      }
+
+      const row = document.createElement("tr");
+      const values = [
+        cleanText(studentName.value) || "ไม่ระบุชื่อ",
+        "Type " + sentenceType.value,
+        attempts,
+        score,
+        "✅ SAFE"
+      ];
+
+      values.forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+
+      historyBody.prepend(row);
+    }
+
+    function resetGame() {
+      currentLevel = 1;
+      score = 0;
+      attempts = 0;
+      completed = false;
+
+      sentenceInput.value = "";
+      sentenceInput.disabled = false;
+      sentenceType.disabled = false;
+      checkButton.disabled = false;
+
+      resultBox.className = "result";
+      resultTitle.textContent = "";
+      resultMessage.textContent = "";
+      hintList.innerHTML = "";
+
+      revealBox.classList.remove("show");
+      errorList.innerHTML = "";
+      submittedSentence.textContent = "";
+      modelAnswer.textContent = "";
+
+      const oldButton = document.getElementById("listenModelButton");
+
+      if (oldButton) {
+        oldButton.remove();
+      }
+
+      stopSpeaking();
+      renderWordChips();
+
+      moveTurtle("safe");
+      updateStatus();
+      sentenceInput.focus();
+    }
+
+    /* ===== ระบบอ่านออกเสียง ===== */
+
+    const speechSupported =
+      "speechSynthesis" in window &&
+      "SpeechSynthesisUtterance" in window;
+
+    let availableVoices = [];
+
+    function loadVoices() {
+      availableVoices = window.speechSynthesis
+        .getVoices()
+        .filter(voice => voice.lang.toLowerCase().startsWith("en"));
+
+      if (availableVoices.length === 0) {
+        return;
+      }
+
+      voiceSelect.innerHTML = "";
+
+      availableVoices.forEach((voice, index) => {
+        const option = document.createElement("option");
+
+        option.value = index;
+        option.textContent = voice.name + " (" + voice.lang + ")";
+        voiceSelect.appendChild(option);
+      });
+
+      // เลือกเสียง US หรือ UK เป็นค่าเริ่มต้น
+      const preferred = availableVoices.findIndex(voice =>
+        ["en-US", "en-GB"].includes(voice.lang)
+      );
+
+      voiceSelect.value = preferred >= 0 ? preferred : 0;
+    }
+
+    function getSelectedVoice() {
+      const index = Number(voiceSelect.value);
+
+      return availableVoices[index] || availableVoices[0] || null;
+    }
+
+    function setStatus(message, isError = false) {
+      speechStatus.textContent = message;
+      speechStatus.className = isError
+        ? "speech-status speech-unavailable"
+        : "speech-status";
+    }
+
+    function speak(text, options = {}) {
+      if (!speechSupported) {
+        setStatus(
+          "เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง แนะนำให้ใช้ Chrome, Edge หรือ Safari",
+          true
+        );
+        return null;
+      }
+
+      const cleaned = text.trim();
+
+      if (!cleaned) {
+        setStatus("ยังไม่มีข้อความให้อ่าน", true);
+        return null;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(cleaned);
+      const voice = getSelectedVoice();
+
+      if (voice) {
+        utterance.voice = voice;
+        utterance.lang = voice.lang;
+      } else {
+        utterance.lang = "en-US";
+      }
+
+      utterance.rate = options.rate || Number(rateRange.value);
+      utterance.pitch = options.pitch || 1;
+      utterance.volume = 1;
+
+      if (options.onStart) {
+        utterance.onstart = options.onStart;
+      }
+
+      if (options.onEnd) {
+        utterance.onend = options.onEnd;
+      }
+
+      utterance.onerror = function () {
+        setStatus("เกิดข้อผิดพลาดระหว่างอ่านออกเสียง", true);
+      };
+
+      window.speechSynthesis.speak(utterance);
+
+      return utterance;
+    }
+
+    function stopSpeaking() {
+      if (speechSupported) {
+        window.speechSynthesis.cancel();
+      }
+
+      document.querySelectorAll(".word-chip.speaking").forEach(chip => {
+        chip.classList.remove("speaking");
+      });
+    }
+
+    function speakWord(word, chip) {
+      stopSpeaking();
+
+      speak(word, {
+        rate: Math.min(Number(rateRange.value), 0.85),
+        onStart: function () {
+          if (chip) {
+            chip.classList.add("speaking");
+          }
+
+          setStatus("กำลังอ่านคำว่า: " + word);
+        },
+        onEnd: function () {
+          if (chip) {
+            chip.classList.remove("speaking");
+          }
+
+          setStatus("อ่านเสร็จแล้ว: " + word);
+        }
+      });
+    }
+
+    function speakSentence(slow = false) {
+      const sentence = cleanText(sentenceInput.value);
+
+      if (!sentence) {
+        setStatus("กรุณาพิมพ์ประโยคก่อนกดฟัง", true);
+        return;
+      }
+
+      stopSpeaking();
+
+      if (!slow) {
+        speak(sentence, {
+          onStart: () => setStatus("กำลังอ่านทั้งประโยค..."),
+          onEnd: () => setStatus("อ่านประโยคเสร็จแล้ว")
+        });
+        return;
+      }
+
+      // โหมดอ่านช้าทีละคำ พร้อมไฮไลต์คำที่กำลังอ่าน
+      const chips = Array.from(document.querySelectorAll(".word-chip"));
+      let index = 0;
+
+      setStatus("กำลังอ่านทีละคำ...");
+
+      function speakNext() {
+        if (index >= chips.length) {
+          setStatus("อ่านครบทุกคำแล้ว");
+          return;
+        }
+
+        const chip = chips[index];
+        const word = chip.dataset.word;
+
+        speak(word, {
+          rate: 0.7,
+          onStart: () => chip.classList.add("speaking"),
+          onEnd: function () {
+            chip.classList.remove("speaking");
+            index += 1;
+            setTimeout(speakNext, 220);
+          }
+        });
+      }
+
+      speakNext();
+    }
+
+    function renderWordChips() {
+      const sentence = cleanText(sentenceInput.value);
+
+      wordChips.innerHTML = "";
+
+      if (!sentence) {
+        const empty = document.createElement("span");
+
+        empty.className = "chip-empty";
+        empty.textContent =
+          "พิมพ์ประโยคในช่องด้านบน แล้วคำศัพท์จะปรากฏที่นี่";
+        wordChips.appendChild(empty);
+        return;
+      }
+
+      const words = sentence.match(/[A-Za-z]+(?:['’][A-Za-z]+)?/g) || [];
+      const misspelled = findMisspelledWords(sentence);
+
+      words.forEach(word => {
+        const chip = document.createElement("button");
+        const normalized = normalizeEnglishWord(word);
+
+        chip.type = "button";
+        chip.className = "word-chip";
+        chip.textContent = word;
+        chip.dataset.word = word;
+        chip.title = "คลิกเพื่อฟังคำอ่าน";
+
+        if (misspelled.includes(normalized)) {
+          chip.classList.add("misspelled");
+          chip.title = "คำนี้อาจสะกดผิด — คลิกเพื่อฟังคำอ่าน";
+        }
+
+        chip.addEventListener("click", () => speakWord(word, chip));
+        wordChips.appendChild(chip);
+      });
+    }
+
+    /* ===== ผูกเหตุการณ์ระบบเสียง ===== */
+
+    rateRange.addEventListener("input", function () {
+      rateValue.textContent = Number(rateRange.value).toFixed(1);
+    });
+
+    sentenceInput.addEventListener("input", renderWordChips);
+    speakSentenceButton.addEventListener("click", () => speakSentence(false));
+    speakSlowButton.addEventListener("click", () => speakSentence(true));
+
+    stopSpeechButton.addEventListener("click", function () {
+      stopSpeaking();
+      setStatus("หยุดอ่านแล้ว");
+    });
+
+    if (speechSupported) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    } else {
+      voiceSelect.innerHTML = "<option>ไม่รองรับ</option>";
+      voiceSelect.disabled = true;
+      rateRange.disabled = true;
+      speakSentenceButton.disabled = true;
+      speakSlowButton.disabled = true;
+      setStatus(
+        "เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง แนะนำให้ใช้ Chrome, Edge หรือ Safari",
+        true
+      );
+    }
+
+    /* ===== เริ่มต้นระบบ ===== */
+
+    updateExample();
+    updateStatus();
+    moveTurtle("safe");
+    renderWordChips();
+  </script>
+</body>
+</html>
